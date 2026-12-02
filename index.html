@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulrahman Nabil | Electronics & AI Automation Engineer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono & Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Cairo"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        arabic: ['"Cairo"', 'sans-serif']
+                    },
+                    colors: {
+                        obsidian: '#050811',
+                        slateDark: '#0b1120',
+                        cyberCyan: '#00f0ff',
+                        cyberViolet: '#8b5cf6',
+                        cyberGold: '#f59e0b'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        body {
+            background-color: #050811;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050811;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+
+        /* Glassmorphism & Spotlight Card Effect */
+        .glass-card {
+            background: rgba(11, 17, 32, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                600px circle at var(--card-mouse-x, 50%) var(--card-mouse-y, 50%),
+                rgba(0, 240, 255, 0.08),
+                transparent 40%
+            );
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(0, 240, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .glass-card-violet:hover {
+            border-color: rgba(139, 92, 246, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.15);
+        }
+
+        .glass-card-violet::before {
+            background: radial-gradient(
+                600px circle at var(--card-mouse-x, 50%) var(--card-mouse-y, 50%),
+                rgba(139, 92, 246, 0.12),
+                transparent 40%
+            );
+        }
+
+        /* Gradient Text */
+        .text-gradient-cyber {
+            background: linear-gradient(135deg, #00f0ff 0%, #8b5cf6 55%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Subtle Grid Overlay */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* Cursor Blink */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #00f0ff;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* RTL Adjustments */
+        html[dir="rtl"] .typing-cursor::after {
+            margin-left: 0;
+            margin-right: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyberCyan/30 selection:text-cyberCyan relative">
+
+    <!-- Interactive PCB & Neural Network Particle Canvas -->
+    <canvas id="circuitCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+    
+    <!-- Ambient Glow Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-cyberCyan/10 blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-cyberViolet/10 blur-[140px] pointer-events-none z-0"></div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6">
+        <nav class="max-w-6xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between border-white/10 shadow-2xl">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyberCyan/20 to-cyberViolet/20 border border-cyberCyan/40 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform">
+                    <span class="font-mono font-bold text-cyberCyan text-lg">AN</span>
+                    <span class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-cyberGold animate-ping"></span>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="font-display font-bold text-white tracking-tight block leading-none" data-i18n="nav_name">Abdulrahman Nabil</span>
+                    <span class="font-mono text-[11px] text-slate-400 tracking-wider uppercase" data-i18n="nav_sub">ECE & AI Architect</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyberCyan transition-colors" data-i18n="nav_about">About & Stack</a>
+                <a href="#projects" class="hover:text-cyberCyan transition-colors" data-i18n="nav_projects">Engineering & AI</a>
+                <a href="#publication" class="hover:text-cyberGold transition-colors" data-i18n="nav_book">Publication</a>
+                <a href="#contact" class="hover:text-cyberViolet transition-colors" data-i18n="nav_contact">Connect</a>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleTerminal()" title="Open Engineering Terminal (Ctrl+K)" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all hover:border-cyberCyan/40">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5 text-cyberCyan"></i>
+                    <span class="hidden lg:inline">CLI</span>
+                    <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-black/50 rounded text-slate-400 border border-white/10">⌘K</kbd>
+                </button>
+
+                <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyberCyan/10 to-cyberViolet/10 hover:from-cyberCyan/20 hover:to-cyberViolet/20 border border-white/15 text-xs font-bold text-white transition-all flex items-center gap-1.5">
+                    <i data-lucide="languages" class="w-3.5 h-3.5 text-cyberCyan"></i>
+                    <span id="langLabel">عربي</span>
+                </button>
+
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-card rounded-2xl p-4 border-white/10 flex-col gap-3">
+            <a href="#about" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 text-sm font-medium text-slate-200" data-i18n="nav_about">About & Stack</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 text-sm font-medium text-slate-200" data-i18n="nav_projects">Engineering & AI</a>
+            <a href="#publication" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 text-sm font-medium text-slate-200" data-i18n="nav_book">Publication</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/5 text-sm font-medium text-slate-200" data-i18n="nav_contact">Connect</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 pt-28 sm:pt-36">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-cyberCyan/30 text-xs font-mono text-cyberCyan">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyberCyan opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyberCyan"></span>
+                        </span>
+                        <span data-i18n="hero_badge">Available for AI Automation & Embedded Projects</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-slate-400 font-mono text-sm sm:text-base" data-i18n="hero_greeting">Hello, I'm</p>
+                        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+                            <span data-i18n="hero_first">Abdulrahman</span>
+                            <span class="block text-gradient-cyber" data-i18n="hero_last">Nabil Essam</span>
+                        </h1>
+                    </div>
+
+                    <div class="h-8 flex items-center">
+                        <span class="font-mono text-base sm:text-xl text-slate-200 font-medium typing-cursor" id="dynamicRole">Electronics & Communications Engineer</span>
+                    </div>
+
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="hero_desc">
+                        Bridging <span class="text-cyberCyan font-medium">Silicon & Intelligence</span>. I design precision electronic circuits, embedded hardware systems, and autonomous AI workflows that turn complex operational bottlenecks into seamless digital ecosystems.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyberCyan to-blue-500 text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-cyberCyan/25 hover:shadow-cyberCyan/40 hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <span data-i18n="cta_projects">Explore Case Studies</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                        
+                        <button onclick="openCVModal()" class="px-6 py-3.5 rounded-xl glass-card hover:bg-white/10 text-white font-semibold text-sm sm:text-base flex items-center gap-2 border-white/15">
+                            <i data-lucide="file-text" class="w-4 h-4 text-cyberViolet"></i>
+                            <span data-i18n="cta_cv">Interactive Resume</span>
+                        </button>
+
+                        <div class="flex items-center gap-2 ms-1">
+                            <a href="https://www.linkedin.com/in/abdulrahman-nabil-23a785316" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3.5 rounded-xl glass-card hover:text-cyberCyan text-slate-300 transition-colors">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3.5 rounded-xl glass-card hover:text-cyberViolet text-slate-300 transition-colors">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex flex-col items-center">
+                        <div class="relative group">
+                            <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyberCyan via-cyberViolet to-cyberGold opacity-70 blur-md group-hover:opacity-100 transition duration-500"></div>
+                            
+                            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1 bg-obsidian border border-white/20 overflow-hidden shadow-2xl">
+                                <img id="profilePortraitImg" 
+                                     src="images/profile.jpeg" 
+                                     onerror="this.src='https://placehold.co/400x400/0b1120/00f0ff?text=Eng.+Abdulrahman'"
+                                     alt="Eng. Abdulrahman Nabil Essam" 
+                                     class="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105">
+                                
+                                <label for="livePhotoUpload" title="Test your photo live in browser" class="absolute inset-0 bg-obsidian/75 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-center p-3">
+                                    <i data-lucide="camera" class="w-6 h-6 text-cyberCyan mb-1"></i>
+                                    <span class="text-[11px] font-mono text-white font-semibold" data-i18n="photo_test">Preview Your Photo</span>
+                                    <span class="text-[9px] font-mono text-slate-400 mt-0.5">JPG / PNG</span>
+                                </label>
+                                <input type="file" id="livePhotoUpload" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)">
+                            </div>
+
+                            <div class="absolute -bottom-2 right-2 px-3 py-1 rounded-full bg-slateDark border border-cyberCyan/40 shadow-lg flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyberCyan"></i>
+                                <span class="font-mono text-[10px] font-bold text-white">ENG // AI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-6 border-white/10 relative">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">system_architecture.sys</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-cyberCyan/[0.06] border border-cyberCyan/25 flex items-start gap-3.5">
+                                <div class="p-2 rounded-xl bg-cyberCyan/15 text-cyberCyan shrink-0">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-display font-bold text-white text-sm" data-i18n="card_hw_title">Hardware & Embedded Core</h3>
+                                        <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-cyberCyan/20 text-cyberCyan">ECE</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="card_hw_desc">Circuit Simulation (Multisim), Digital Logic, Microcontrollers, GFET Research & Solar Control.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-center">
+                                <div class="px-3 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-[10px] text-slate-300 flex items-center gap-1.5">
+                                    <i data-lucide="git-merge" class="w-3 h-3 text-cyberGold"></i>
+                                    <span>API // UART // CLOUD BRIDGE</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-cyberViolet/[0.08] border border-cyberViolet/30 flex items-start gap-3.5">
+                                <div class="p-2 rounded-xl bg-cyberViolet/20 text-cyberViolet shrink-0">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-display font-bold text-white text-sm" data-i18n="card_ai_title">Autonomous AI & Web Systems</h3>
+                                        <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-cyberViolet/20 text-cyberViolet">LLM + n8n</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="card_ai_desc">n8n Pipelines, Gemini AI, Google Sheets Logging, Webhooks & Full-Stack Web Apps.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-white/10 text-center">
+                            <div>
+                                <div class="font-display font-bold text-lg text-white">10+</div>
+                                <div class="text-[10px] font-mono text-slate-400" data-i18n="stat_systems">Core Systems</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-lg text-cyberCyan">2</div>
+                                <div class="text-[10px] font-mono text-slate-400" data-i18n="stat_domains">Tech Domains</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-lg text-cyberGold">1</div>
+                                <div class="text-[10px] font-mono text-slate-400" data-i18n="stat_book">Published Book</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & INTERACTIVE BENTO TECH STACK -->
+        <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-white/5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyberCyan" data-i18n="about_kicker">// 01. ENGINEERING PROFILE</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="about_heading">Multidisciplinary Stack & Background</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md" data-i18n="about_sub">
+                    Combining rigorous mathematical and hardware engineering foundations with modern AI orchestration.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0">
+                <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-8 flex flex-col justify-between min-w-0">
+                    <div class="space-y-4 min-w-0">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/5 text-xs font-mono text-slate-300 max-w-full">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-cyberCyan shrink-0"></i>
+                            <span class="truncate" data-i18n="edu_badge">Electronics & Communications Engineering</span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white break-words" data-i18n="bio_title">From Semiconductor Physics to Autonomous AI Agents</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed break-words" data-i18n="bio_p1">
+                            I am an Electronics & Communications Engineering student at the Higher Institute of Engineering and Technology (5th Settlement, New Cairo). My work lives at the intersection of physical hardware systems and intelligent software automation.
+                        </p>
+                        <p class="text-slate-400 text-sm leading-relaxed break-words" data-i18n="bio_p2">
+                            Whether simulating Graphene Field-Effect Transistors (GFET), building analog solar trackers, or architecting n8n AI workflows with Google Gemini, Webhooks, and Google Sheets, I focus on reliability, efficiency, and clean system architecture.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-2 sm:gap-3">
+                        <span class="px-3 py-1.5 rounded-xl bg-cyberCyan/10 border border-cyberCyan/20 text-cyberCyan text-xs font-mono">New Cairo, Egypt</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-cyberViolet/10 border border-cyberViolet/20 text-cyberViolet text-xs font-mono">Systems Architecture</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-cyberGold/10 border border-cyberGold/20 text-cyberGold text-xs font-mono">Technical Author</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 glass-card glass-card-violet rounded-3xl p-5 sm:p-8 min-w-0">
+                    <div class="w-12 h-12 rounded-2xl bg-cyberViolet/15 border border-cyberViolet/30 flex items-center justify-center text-cyberViolet mb-5">
+                        <i data-lucide="workflow" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2 break-words" data-i18n="skill_ai_title">AI & Workflow Automation</h3>
+                    <p class="text-xs text-slate-400 mb-5 break-words" data-i18n="skill_ai_sub">Designing LLM workflows, webhooks & automated logs</p>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberViolet/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">n8n Workflows</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberViolet/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Google Gemini AI</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberViolet/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Webhooks & HTTP</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberViolet/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Google Sheets API</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberViolet/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Gmail Automation</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberViolet/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Schedule Triggers</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-8 min-w-0">
+                    <div class="flex items-center gap-4 mb-5 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-cyberCyan/15 border border-cyberCyan/30 flex items-center justify-center text-cyberCyan shrink-0">
+                            <i data-lucide="circuit-board" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white break-words" data-i18n="skill_hw_title">Electronics & Embedded Systems</h3>
+                            <p class="text-xs text-slate-400 break-words" data-i18n="skill_hw_sub">Analog/digital hardware design, simulation & control</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberCyan/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">NI Multisim</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberCyan/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Digital Logic Design</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberCyan/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Power Supply Design</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberCyan/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Sensors & Actuators</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberCyan/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Semiconductor Devices (GFET)</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 glass-card rounded-3xl p-5 sm:p-8 min-w-0">
+                    <div class="flex items-center gap-4 mb-5 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-cyberGold/15 border border-cyberGold/30 flex items-center justify-center text-cyberGold shrink-0">
+                            <i data-lucide="code-2" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white break-words" data-i18n="skill_sw_title">Software, Simulation & Cloud</h3>
+                            <p class="text-xs text-slate-400 break-words" data-i18n="skill_sw_sub">Languages, scientific computing & modern web apps</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberGold/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberGold/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">C / C++</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberGold/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">C#</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberGold/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">MATLAB</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberGold/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">HTML / CSS / JS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyberGold/20 border border-white/10 text-xs font-mono text-slate-200 transition-colors">Git & GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS & CASE STUDIES -->
+        <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-white/5">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyberViolet" data-i18n="proj_kicker">// 02. SELECTED WORKS</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="proj_heading">Featured Systems & Architecture</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2 bg-slateDark/80 p-1.5 rounded-2xl border border-white/10" id="filterTabs">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-cyberCyan text-obsidian" data-i18n="filter_all">All Systems</button>
+                    <button onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-300 hover:text-white" data-i18n="filter_ai">AI Automation</button>
+                    <button onclick="filterProjects('hardware')" data-filter="hardware" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-300 hover:text-white" data-i18n="filter_hw">Embedded & Hardware</button>
+                    <button onclick="filterProjects('software')" data-filter="software" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-300 hover:text-white" data-i18n="filter_sw">Software & Web</button>
+                </div>
+            </div>
+
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- AUTHORED BOOK SPOTLIGHT SECTION -->
+        <section id="publication" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-white/5">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border-cyberGold/30 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyberGold/15 rounded-full blur-[90px] pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-4 flex justify-center">
+                        <div class="w-56 sm:w-64 aspect-[3/4] rounded-2xl bg-gradient-to-br from-slate-900 via-[#111827] to-black border-2 border-cyberGold/50 p-6 flex flex-col justify-between shadow-2xl shadow-cyberGold/10 relative group hover:rotate-1 transition-transform duration-500">
+                            <div class="flex justify-between items-center border-b border-cyberGold/20 pb-3">
+                                <span class="font-mono text-[10px] text-cyberGold tracking-widest uppercase">PUBLISHED WORK</span>
+                                <i data-lucide="book-open" class="w-4 h-4 text-cyberGold"></i>
+                            </div>
+                            
+                            <div class="text-center my-auto py-4" dir="rtl">
+                                <p class="font-arabic text-cyberGold text-xs mb-2">كتاب في الوعي الرقمي</p>
+                                <h4 class="font-arabic text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                                    إعادة السيطرة على حياتك في عصر الهاتف الذكي
+                                </h4>
+                            </div>
+
+                            <div class="pt-3 border-t border-cyberGold/20 text-center" dir="rtl">
+                                <p class="font-arabic text-xs text-slate-300 font-semibold">تأليف: م. عبدالرحمن الضيفي</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyberGold/15 border border-cyberGold/30 text-cyberGold text-xs font-mono">
+                            <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="book_badge">AUTHORED PUBLICATION // DIGITAL WELLNESS</span>
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white leading-tight" data-i18n="book_title">
+                            Reclaiming Control of Your Life in the Smartphone Era
+                        </h2>
+                        <p class="font-arabic text-lg text-cyberGold font-semibold" dir="rtl">
+                            «إعادة السيطرة على حياتك في عصر الهاتف الذكي» — بقلم م. عبدالرحمن الضيفي
+                        </p>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="book_desc">
+                            As an engineer building automated systems and smart technologies, I believe technology should serve human focus—not hijack it. This book provides a practical, structured framework to break algorithmic distraction, rebuild deep cognitive focus, and restore intentional control over daily life.
+                        </p>
+
+                        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <div class="text-cyberGold font-bold text-sm" data-i18n="book_f1_t">Attention Architecture</div>
+                                <div class="text-xs text-slate-400 mt-1" data-i18n="book_f1_d">Understanding dopamine loops & digital friction.</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <div class="text-cyberGold font-bold text-sm" data-i18n="book_f2_t">Deep Work Protocols</div>
+                                <div class="text-xs text-slate-400 mt-1" data-i18n="book_f2_d">Actionable habits for engineers & students.</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <div class="text-cyberGold font-bold text-sm" data-i18n="book_f3_t">Balanced Tech Use</div>
+                                <div class="text-xs text-slate-400 mt-1" data-i18n="book_f3_d">Turning smart devices back into purposeful tools.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & INTERACTIVE QUICK CONNECT -->
+        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-white/5">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyberCyan" data-i18n="contact_kicker">// 03. INITIATE CONNECTION</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="contact_heading">Let's Engineer Something Intelligent</h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+                        Looking to automate business operations with custom AI workflows, develop an embedded hardware prototype, or collaborate on engineering research? Reach out directly.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-cyberCyan/15 text-cyberCyan">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-mono">EMAIL</div>
+                                    <div class="text-sm font-medium text-white" id="emailText">abdulrahmannabilessammohamed@gmail.com</div>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-cyberCyan/20 border border-white/10 text-xs font-mono text-cyberCyan transition-all flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span id="copyBtnText" data-i18n="btn_copy">Copy</span>
+                            </button>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/abdulrahman-nabil-23a785316" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex items-center justify-between group">
+                            <div class="flex items-center gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-blue-500/15 text-blue-400">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-mono">LINKEDIN</div>
+                                    <div class="text-sm font-medium text-white group-hover:text-cyberCyan transition-colors">linkedin.com/in/abdulrahman-nabil-23a785316</div>
+                                </div>
+                            </div>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-cyberCyan"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-2" data-i18n="form_name">YOUR NAME</label>
+                                <input type="text" required placeholder="e.g. Sample User" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white placeholder-slate-600 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-2" data-i18n="form_email">YOUR EMAIL</label>
+                                <input type="email" required placeholder="demo@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white placeholder-slate-600 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-2" data-i18n="form_topic">PROJECT DOMAIN</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white transition-colors">
+                                <option value="ai">AI Workflow Automation (n8n / Gemini / Sheets)</option>
+                                <option value="embedded">Embedded Systems & Hardware Prototyping</option>
+                                <option value="web">Web Platform & Interactive Tools</option>
+                                <option value="other">Research / Consultation / General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-2" data-i18n="form_msg">SYSTEM BRIEF / MESSAGE</label>
+                            <textarea rows="4" required placeholder="Describe your project goals, timeline, or technical requirements..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 focus:border-cyberCyan focus:outline-none text-sm text-white placeholder-slate-600 transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyberCyan via-blue-500 to-cyberViolet text-white font-bold text-sm sm:text-base shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span data-i18n="form_submit">Transmit Message</span>
+                        </button>
+
+                        <div id="formFeedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                            <span data-i18n="form_success">Signal received! Thank you—Abdulrahman will respond shortly.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-white/10 bg-obsidian/90 py-8 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+            <div>
+                © 2026 <span class="text-white font-semibold">Abdulrahman Nabil Essam</span>. All systems operational.
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">Ctrl+K</kbd> for CLI</span>
+                <span class="text-cyberCyan">ECE × AI</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: PROJECT CASE STUDY & ARCHITECTURE -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border-white/15 p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: INTERACTIVE CLI TERMINAL (Ctrl+K) -->
+    <div id="terminalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="w-full max-w-2xl rounded-2xl bg-[#070b14] border border-cyberCyan/40 shadow-2xl shadow-cyberCyan/15 overflow-hidden font-mono">
+            <div class="px-4 py-3 bg-slate-900/90 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500 cursor-pointer" onclick="toggleTerminal()"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs text-slate-400 ms-2">abdulrahman@ece-ai-core:~</span>
+                </div>
+                <button onclick="toggleTerminal()" class="text-xs text-slate-400 hover:text-white">ESC</button>
+            </div>
+
+            <div id="terminalOutput" class="p-4 h-64 overflow-y-auto text-xs sm:text-sm space-y-2 text-slate-300">
+                <div class="text-cyberCyan">Welcome to Abdulrahman's Interactive Engineering CLI v2.6</div>
+                <div class="text-slate-400">Type <span class="text-white font-bold">help</span> to view available commands, or click a quick command below.</div>
+            </div>
+
+            <div class="px-4 py-2 bg-white/[0.02] border-t border-white/5 flex flex-wrap gap-2">
+                <button onclick="runCliCommand('about')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-cyberCyan/20 text-[11px] text-cyberCyan">about</button>
+                <button onclick="runCliCommand('stack')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-cyberViolet/20 text-[11px] text-cyberViolet">stack</button>
+                <button onclick="runCliCommand('projects')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-cyberCyan/20 text-[11px] text-cyberCyan">projects</button>
+                <button onclick="runCliCommand('book')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-cyberGold/20 text-[11px] text-cyberGold">book</button>
+                <button onclick="runCliCommand('contact')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-emerald-500/20 text-[11px] text-emerald-400">contact</button>
+                <button onclick="runCliCommand('clear')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-[11px] text-slate-400">clear</button>
+            </div>
+
+            <form onsubmit="handleCliSubmit(event)" class="px-4 py-3 bg-black/60 border-t border-white/10 flex items-center gap-2">
+                <span class="text-cyberCyan font-bold">$</span>
+                <input id="cliInput" type="text" autocomplete="off" placeholder="Enter command (e.g., help, stack, projects)..." class="w-full bg-transparent text-white text-xs sm:text-sm focus:outline-none">
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: INTERACTIVE RESUME PREVIEW -->
+    <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto border-white/15 p-6 sm:p-8 relative">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-white">Abdulrahman Nabil Essam Mohamed</h3>
+                    <p class="text-xs font-mono text-cyberCyan">Electronics & Communications Engineer | AI Automation Developer</p>
+                </div>
+                <button onclick="closeCVModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-5 text-sm text-slate-300">
+                <div>
+                    <h4 class="font-mono text-xs uppercase text-cyberViolet font-bold mb-1">Education</h4>
+                    <p class="font-semibold text-white">B.Sc. in Electronics & Communications Engineering</p>
+                    <p class="text-xs text-slate-400">Higher Institute of Engineering and Technology — 5th Settlement, New Cairo</p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs uppercase text-cyberCyan font-bold mb-1">Core Technical Competencies</h4>
+                    <ul class="list-disc list-inside text-xs space-y-1 text-slate-300">
+                        <li><strong class="text-white">AI & Automation:</strong> n8n Workflows, Google Gemini AI, Webhooks & HTTP Requests, Google Sheets Logging, Gmail Automation & Schedule Triggers.</li>
+                        <li><strong class="text-white">Hardware & Electronics:</strong> NI Multisim Circuit Simulation, Digital Logic Design, Power Regulation, Analog Solar Tracking, GFET Semiconductor Modeling.</li>
+                        <li><strong class="text-white">Software & Web:</strong> Python, C++, C#, MATLAB, HTML/CSS/JS, Git/GitHub.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs uppercase text-cyberGold font-bold mb-1">Publications</h4>
+                    <p class="text-xs text-slate-300">Author of <span class="text-white font-semibold">"إعادة السيطرة على حياتك في عصر الهاتف الذكي"</span> (Reclaiming Control of Your Life in the Smartphone Era).</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex justify-end gap-3">
+                <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-cyberCyan text-obsidian font-bold text-xs flex items-center gap-2 hover:opacity-90">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Print / Save as PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 border border-cyberCyan/40 text-white text-xs font-mono shadow-2xl">
+        <i data-lucide="check-circle" class="w-4 h-4 text-cyberCyan"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentLang = 'en';
+        const translations = {
+            en: {
+                nav_name: "Abdulrahman Nabil",
+                nav_sub: "ECE & AI Architect",
+                nav_about: "About & Stack",
+                nav_projects: "Engineering & AI",
+                nav_book: "Publication",
+                nav_contact: "Connect",
+                hero_badge: "Available for AI Automation & Embedded Projects",
+                hero_greeting: "Hello, I'm",
+                hero_first: "Abdulrahman",
+                hero_last: "Nabil Essam",
+                hero_desc: "Bridging <span class='text-cyberCyan font-medium'>Silicon & Intelligence</span>. I design precision electronic circuits, embedded hardware systems, and autonomous AI workflows that turn complex operational bottlenecks into seamless digital ecosystems.",
+                cta_projects: "Explore Case Studies",
+                cta_cv: "Interactive Resume",
+                photo_test: "Preview Your Photo",
+                card_hw_title: "Hardware & Embedded Core",
+                card_hw_desc: "Circuit Simulation (Multisim), Digital Logic, Microcontrollers, GFET Research & Solar Control.",
+                card_ai_title: "Autonomous AI & Web Systems",
+                card_ai_desc: "n8n Pipelines, Gemini AI, Google Sheets Logging, Webhooks & Full-Stack Web Apps.",
+                stat_systems: "10+ Core Systems",
+                stat_domains: "Tech Domains",
+                stat_book: "Published Book",
+                about_kicker: "// 01. ENGINEERING PROFILE",
+                about_heading: "Multidisciplinary Stack & Background",
+                about_sub: "Combining rigorous mathematical and hardware engineering foundations with modern AI orchestration.",
+                edu_badge: "Electronics & Communications Engineering",
+                bio_title: "From Semiconductor Physics to Autonomous AI Agents",
+                bio_p1: "I am an Electronics & Communications Engineering student at the Higher Institute of Engineering and Technology (5th Settlement, New Cairo). My work lives at the intersection of physical hardware systems and intelligent software automation.",
+                bio_p2: "Whether simulating Graphene Field-Effect Transistors (GFET), building analog solar trackers, or architecting n8n AI workflows with Google Gemini, Webhooks, and Google Sheets, I focus on reliability, efficiency, and clean system architecture.",
+                skill_ai_title: "AI & Workflow Automation",
+                skill_ai_sub: "Designing LLM workflows, webhooks & automated logs",
+                skill_hw_title: "Electronics & Embedded Systems",
+                skill_hw_sub: "Analog/digital hardware design, simulation & control",
+                skill_sw_title: "Software, Simulation & Cloud",
+                skill_sw_sub: "Languages, scientific computing & modern web apps",
+                proj_kicker: "// 02. SELECTED WORKS",
+                proj_heading: "Featured Systems & Architecture",
+                filter_all: "All Systems",
+                filter_ai: "AI Automation",
+                filter_hw: "Embedded & Hardware",
+                filter_sw: "Software & Web",
+                book_badge: "AUTHORED PUBLICATION // DIGITAL WELLNESS",
+                book_title: "Reclaiming Control of Your Life in the Smartphone Era",
+                book_desc: "As an engineer building automated systems and smart technologies, I believe technology should serve human focus—not hijack it. This book provides a practical, structured framework to break algorithmic distraction, rebuild deep cognitive focus, and restore intentional control over daily life.",
+                book_f1_t: "Attention Architecture",
+                book_f1_d: "Understanding dopamine loops & digital friction.",
+                book_f2_t: "Deep Work Protocols",
+                book_f2_d: "Actionable habits for engineers & students.",
+                book_f3_t: "Balanced Tech Use",
+                book_f3_d: "Turning smart devices back into purposeful tools.",
+                contact_kicker: "// 03. INITIATE CONNECTION",
+                contact_heading: "Let's Engineer Something Intelligent",
+                contact_desc: "Looking to automate business operations with custom AI workflows, develop an embedded hardware prototype, or collaborate on engineering research? Reach out directly.",
+                btn_copy: "Copy",
+                form_name: "YOUR NAME",
+                form_email: "YOUR EMAIL",
+                form_topic: "PROJECT DOMAIN",
+                form_msg: "SYSTEM BRIEF / MESSAGE",
+                form_submit: "Transmit Message",
+                form_success: "Signal received! Thank you—Abdulrahman will respond shortly."
+            },
+            ar: {
+                nav_name: "عبدالرحمن نبيل",
+                nav_sub: "مهندس إلكترونيات وذكاء اصطناعي",
+                nav_about: "نبذة ومهارات",
+                nav_projects: "المشاريع والأنظمة",
+                nav_book: "المؤلفات",
+                nav_contact: "تواصل معي",
+                hero_badge: "متاح لمشاريع أتمتة الذكاء الاصطناعي والأنظمة المدمجة",
+                hero_greeting: "أهلاً بك، أنا",
+                hero_first: "عبدالرحمن",
+                hero_last: "نبيل عصام",
+                hero_desc: "أجمع بين <span class='text-cyberCyan font-medium'>هندسة الإلكترونيات والذكاء الاصطناعي</span>. أصمم الدوائر الإلكترونية الدقيقة، والأنظمة المدمجة (Embedded Systems)، وتدفقات الذكاء الاصطناعي المؤتمتة لتحويل التحديات المعقدة إلى أنظمة ذكية متكاملة.",
+                cta_projects: "استكشف المشاريع",
+                cta_cv: "السيرة الذاتية التفاعلية",
+                photo_test: "جرّب صورتك هنا",
+                card_hw_title: "نواة الهاردوير والأنظمة المدمجة",
+                card_hw_desc: "محاكاة الدوائر (Multisim)، المنطق الرقمي، المتحكمات الدقيقة، أبحاث GFET وأنظمة الطاقة الشمسية.",
+                card_ai_title: "الذكاء الاصطناعي وأتمتة الأعمال",
+                card_ai_desc: "بناء تدفقات n8n و Gemini، تسجيل البيانات في Google Sheets، Webhooks وتطبيقات الويب.",
+                stat_systems: "+10 أنظمة متكاملة",
+                stat_domains: "مجالات هندسية",
+                stat_book: "كتاب منشور",
+                about_kicker: "// 01. الملف الهندسي",
+                about_heading: "المهارات المتعددة والخلفية الأكاديمية",
+                about_sub: "الجمع بين الأسس الرياضية والهندسية الدقيقة وأحدث تقنيات الذكاء الاصطناعي والأتمتة.",
+                edu_badge: "هندسة الإلكترونيات والاتصالات",
+                bio_title: "من فيزياء أشباه الموصلات إلى أتمتة الذكاء الاصطناعي",
+                bio_p1: "أنا طالب في هندسة الإلكترونيات والاتصالات بالمعهد العالي للهندسة والتكنولوجيا بالتجمع الخامس، القاهرة الجديدة. يتركز عملي عند نقطة التقاء الأنظمة الفيزيائية والهاردوير مع أتمتة البرمجيات الذكية.",
+                bio_p2: "سواء في محاكاة ترانزستورات الجرافين (GFET)، أو بناء أنظمة التتبع الشمسي التناظرية، أو تصميم تدفقات n8n المعتمدة على Gemini و Webhooks و Google Sheets، أركز دائماً على الموثوقية والكفاءة وهيكلة الأنظمة النظيفة.",
+                skill_ai_title: "الذكاء الاصطناعي وأتمتة التدفقات",
+                skill_ai_sub: "تصميم تدفقات LLM و Webhooks والتسجيل التلقائي",
+                skill_hw_title: "الإلكترونيات والظمة المدمجة",
+                skill_hw_sub: "تصميم الدوائر التناظرية والرقمية والمحاكاة والتحكم",
+                skill_sw_title: "البرمجيات والمحاكاة والويب",
+                skill_sw_sub: "لغات البرمجة والحوسبة العلمية وتطبيقات الويب",
+                proj_kicker: "// 02. أبرز الأعمال",
+                proj_heading: "مشاريع مختارة وهيكلة الأنظمة",
+                filter_all: "جميع الأنظمة",
+                filter_ai: "أتمتة الذكاء الاصطناعي",
+                filter_hw: "الهاردوير والأنظمة المدمجة",
+                filter_sw: "البرمجيات والويب",
+                book_badge: "إصدار منشور // الوعي الرقمي",
+                book_title: "إعادة السيطرة على حياتك في عصر الهاتف الذكي",
+                book_desc: "بصفتي مهندساً يبني الأنظمة المؤتمتة والتقنيات الذكية، أؤمن بأن التكنولوجيا يجب أن تخدم تركيز الإنسان لا أن تشتته. يقدم هذا الكتاب إطاراً عملياً منظماً لكسر التشتت الرقمي واستعادة التركيز العميق.",
+                book_f1_t: "هندسة الانتباه",
+                book_f1_d: "فهم حلقات التشتت الرقمي وإدارة المحفزات.",
+                book_f2_t: "بروتوكولات التركيز العميق",
+                book_f2_d: "عادات عملية للمهندسين والطلاب والباحثين.",
+                book_f3_t: "استخدام متوازن للتقنية",
+                book_f3_d: "تحويل الأجهزة الذكية إلى أدوات نافعة ومقصودة.",
+                contact_kicker: "// 03. بدء التواصل",
+                contact_heading: "لنبني نظاماً ذكياً معاً",
+                contact_desc: "هل تبحث عن أتمتة عمليات شركتك بتدفقات ذكاء اصطناعي، أو تطوير نموذج هاردوير، أو التعاون في مشروع هندسي؟ تواصل معي مباشرة.",
+                btn_copy: "نسخ",
+                form_name: "الاسم الكامل",
+                form_email: "البريد الإلكتروني",
+                form_topic: "مجال المشروع",
+                form_msg: "تفاصيل المشروع أو الرسالة",
+                form_submit: "إرسال الرسالة",
+                form_success: "تم استلام رسالتك بنجاح! سيتواصل معك عبدالرحمن قريباً."
+            }
+        };
+
+        const rolesEn = [
+            "Electronics & Communications Engineer",
+            "n8n & AI Workflow Automation Architect",
+            "Embedded Systems & Circuit Designer",
+            "Technical Author & Systems Builder"
+        ];
+        const rolesAr = [
+            "مهندس إلكترونيات واتصالات",
+            "معماري أتمتة الذكاء الاصطناعي و n8n",
+            "مصمم أنظمة مدمجة ودوائر إلكترونية",
+            "مؤلف وباني أنظمة برمجية ذكية"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeRoleLoop() {
+            const roleEl = document.getElementById('dynamicRole');
+            if (!roleEl) return;
+            const currentRoles = currentLang === 'en' ? rolesEn : rolesAr;
+            const currentText = currentRoles[roleIndex % currentRoles.length];
+
+            if (!isDeleting) {
+                roleEl.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(typeRoleLoop, 2200);
+                    return;
+                }
+            } else {
+                roleEl.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex++;
+                }
+            }
+            setTimeout(typeRoleLoop, isDeleting ? 35 : 65);
+        }
+        setTimeout(typeRoleLoop, 800);
+
+        const projectsData = [
+            {
+                id: "n8n-weather-briefing",
+                category: "ai",
+                badgeEn: "AI Automation",
+                badgeAr: "أتمتة الذكاء الاصطناعي",
+                accent: "violet",
+                icon: "cloud-sun",
+                titleEn: "Automated Daily Weather Briefing (n8n Task 2)",
+                titleAr: "نشرة طقس يومية مؤتمتة (n8n - Task 2)",
+                summaryEn: "Scheduled n8n workflow fetching live weather data via HTTP request, generating a practical daily briefing and outfit advice via AI model, and dispatching it via Gmail.",
+                summaryAr: "تدفق عمل مجدول عبر n8n يجلب بيانات الطقس عبر HTTP Request، ويصيغ تقريراً يومياً ونصائح الملابس والنشاط عبر نموذج الذكاء الاصطناعي، ويرسله عبر Gmail.",
+                images: [
+                    { url: "images/n8n-task2-workflow.png", fallback: "https://placehold.co/800x450/0b1120/8b5cf6?text=n8n+Task2%3A+Schedule+%2B+HTTP+%2B+AI+%2B+If+%2B+Gmail", captionEn: "n8n Task 2: Schedule Trigger -> Edit Fields -> HTTP Request -> Message a model -> If -> Gmail", captionAr: "مخطط Task 2: جدولة -> إعداد الحقول -> طلب الطقس -> نموذج AI -> شرط -> Gmail" },
+                    { url: "images/n8n-task2-email.png", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=Automated+Daily+Weather+Digest+Email", captionEn: "Automated daily weather briefing & outfit recommendations (sender details masked)", captionAr: "نشرة الطقس اليومية ونصائح الملابس المرسلة تلقائياً (مع إخفاء بيانات المرسل)" }
+                ],
+                tags: ["n8n", "Schedule Trigger", "HTTP Request", "AI Model", "Gmail"],
+                architectureSteps: [
+                    "Schedule Trigger & Edit Fields",
+                    "HTTP Request (Weather API)",
+                    "AI Model Daily Briefing",
+                    "Conditional (If) -> Gmail Dispatch"
+                ],
+                problemEn: "Checking raw weather forecasts manually every morning takes extra effort and doesn't immediately translate numbers into daily guidance.",
+                solutionEn: "Built a scheduled n8n workflow (Task 2) that pulls weather data over HTTP, summarizes temperature and outfit recommendations using an AI model, checks conditions via an If node, and sends the email automatically.",
+                outcomeEn: "Consistent automated daily weather briefings delivered with zero manual intervention."
+            },
+            {
+                id: "n8n-qa-sheets-app",
+                category: "ai",
+                badgeEn: "AI Automation & Web",
+                badgeAr: "أتمتة الذكاء الاصطناعي والويب",
+                accent: "violet",
+                icon: "message-square-code",
+                titleEn: "Bilingual Q&A Web Form & Google Sheets Logger (n8n Task 1)",
+                titleAr: "نموذج أسئلة وأجوبة ثنائي اللغة مع تسجيل الطلبات في Google Sheets (Task 1)",
+                summaryEn: "Web form connected via Webhook to an n8n workflow that answers questions in Arabic or English using an AI model, logs requests in Google Sheets, and responds via Webhook.",
+                summaryAr: "نموذج ويب متصل عبر Webhook بتدفق n8n يجيب عن الأسئلة بالعربية أو الإنجليزية عبر نموذج الذكاء الاصطناعي، ويسجل الطلبات في Google Sheets، ويعيد الرد فوراً.",
+                images: [
+                    { url: "images/n8n-task1-workflow.png", fallback: "https://placehold.co/800x450/0b1120/8b5cf6?text=n8n+Task1%3A+Webhook+%2B+AI+%2B+Google+Sheets+%2B+Respond", captionEn: "n8n Task 1: Webhook -> Message a model -> Google Sheets (Requests Log) -> Respond to Webhook", captionAr: "مخطط Task 1: Webhook -> نموذج AI -> تسجيل في Google Sheets -> رد فوري" },
+                    { url: "images/n8n-task1-form-en.png", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=Ask+a+Question+Form+(English+Response+%26+Demo+Data)", captionEn: "Bilingual Q&A form with sample/demo input and English AI answer (sensitive fields masked)", captionAr: "نموذج الأسئلة والأجوبة ببيانات تجريبية وإجابة إنجليزية (مع إخفاء البيانات الحساسة)" },
+                    { url: "images/n8n-task1-form-ar.png", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=Ask+a+Question+Form+(Arabic+Response+%26+Demo+Data)", captionEn: "Same question answered dynamically in Arabic when language selection changes", captionAr: "الإجابة عن نفس السؤال باللغة العربية عند تغيير اختيار اللغة" },
+                    { url: "images/n8n-task1-sheets.png", fallback: "https://placehold.co/800x450/0b1120/10b981?text=Google+Sheets+Requests+Log+(Masked+Contact+Columns)", captionEn: "Google Sheets Requests Log storing prompts, language & AI responses (contact columns masked)", captionAr: "سجل الطلبات في Google Sheets لحفظ الأسئلة واللغة والردود (مع إخفاء بيانات التواصل)" }
+                ],
+                tags: ["n8n Webhook", "AI Model", "Google Sheets", "Bilingual Form", "Respond to Webhook"],
+                architectureSteps: [
+                    "Web Form POST -> n8n Webhook",
+                    "AI Model (AR / EN Response)",
+                    "Append Row to Google Sheets",
+                    "Respond to Webhook -> Instant UI Reply"
+                ],
+                problemEn: "Answering user questions across languages and keeping a structured log of inquiries manually is slow and error-prone.",
+                solutionEn: "Connected a bilingual web form to an n8n webhook (Task 1) that generates responses in the chosen language, logs requests into Google Sheets, and returns the result directly to the page.",
+                outcomeEn: "Instant multi-language responses paired with structured sheet logging using masked/demo test data."
+            },
+            {
+                id: "rafouf-library",
+                category: "software",
+                badgeEn: "Web & Digital Library",
+                badgeAr: "تطبيقات الويب والمكتبة الرقمية",
+                accent: "gold",
+                icon: "book-open",
+                titleEn: "Rafouf (رفوف) — Arabic Digital Library Platform",
+                titleAr: "منصة رفوف (Rafouf) للمكتبة الرقمية العربية",
+                summaryEn: "Arabic digital library web application supporting light and dark themes, category filtering, search, book reading access, and account creation.",
+                summaryAr: "منصة مكتبة رقمية عربية تدعم الوضع الداكن والفاتح، والتصفية حسب التصنيف، والبحث عن الكتب والمؤلفين، وإنشاء الحسابات وتصفح الكتب.",
+                images: [
+                    { url: "images/rafouf-dark.png", fallback: "https://placehold.co/800x450/0b1120/10b981?text=Rafouf+(%D8%B1%D9%81%D9%88%D9%81)+Dark+Theme+Library", captionEn: "Rafouf library in dark mode with category filters, search & book cards", captionAr: "واجهة منصة رفوف بالوضع الداكن مع التصنيفات والبحث وبطاقات الكتب" },
+                    { url: "images/rafouf-light.png", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=Rafouf+(%D8%B1%D9%81%D9%88%D9%81)+Light+Theme+Library", captionEn: "Rafouf library in light mode showing theme switching consistency", captionAr: "واجهة منصة رفوف بالوضع الفاتح وتناسق تبديل المظهر" },
+                    { url: "images/rafouf-signup.png", fallback: "https://placehold.co/800x450/0b1120/8b5cf6?text=Rafouf+New+Account+Registration+Screen", captionEn: "New account registration flow to save reading progress", captionAr: "شاشة إنشاء حساب جديد لحفظ تقدم القراءة" }
+                ],
+                tags: ["Digital Library", "Dark / Light Theme", "Search & Filters", "Arabic UI", "Account Auth"],
+                architectureSteps: [
+                    "Arabic Landing & Library Catalog",
+                    "Category & Search Filtering",
+                    "Theme Switcher (Dark / Light)",
+                    "Account Creation & Reading Flow"
+                ],
+                problemEn: "Readers benefit from a clean Arabic reading space with search, topic filters, and comfortable light/dark modes.",
+                solutionEn: "Built the Rafouf web interface with book discovery, search by title or author, category tags, theme toggling, and user account screens.",
+                outcomeEn: "Clean responsive browsing experience across light and dark themes."
+            },
+            {
+                id: "web-mini-apps",
+                category: "software",
+                badgeEn: "Interactive Web Tools",
+                badgeAr: "تطبيقات الويب التفاعلية",
+                accent: "gold",
+                icon: "sparkles",
+                titleEn: "Cartoon Animal Matcher App (assim-1.html)",
+                titleAr: "تطبيق مطابقة الحيوانات والشخصيات الكرتونية (assim-1.html)",
+                summaryEn: "Interactive browser application where users enter an animal name to match its cartoon character (such as rabbit -> Bugs Bunny or Lion -> The Lion King) or get a validation alert.",
+                summaryAr: "تطبيق ويب تفاعلي يتيح للمستخدم إدخال اسم حيوان لمطابقته مع الشخصية الكرتونية المرتبطة به (مثل rabbit أو Lion) أو عرض تنبيه عند إدخال قيمة غير مطابقة.",
+                images: [
+                    { url: "images/assim-rabbit.png", fallback: "https://placehold.co/800x450/0b1120/8b5cf6?text=assim-1.html%3A+rabbit+%3D%3E+The+Bugs+Bunny", captionEn: "Entering 'rabbit' triggers alert matching 'The Bugs Bunny'", captionAr: "إدخال 'rabbit' يعرض تنبيهاً يطابقه مع 'The Bugs Bunny'" },
+                    { url: "images/assim-lion.png", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=assim-1.html%3A+Lion+%3D%3E+The+Lion+King", captionEn: "Entering 'Lion' triggers alert matching 'The Lion King'", captionAr: "إدخال 'Lion' يعرض تنبيهاً يطابقه مع 'The Lion King'" },
+                    { url: "images/assim-invalid.png", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=assim-1.html%3A+Validation+Alert+Check", captionEn: "Input validation alert when a non-matching entry is submitted", captionAr: "تنبيه التحقق عند إدخال قيمة غير مطابقة" }
+                ],
+                tags: ["HTML5", "CSS3", "JavaScript DOM", "Input Validation"],
+                architectureSteps: [
+                    "Text Input & Button Event",
+                    "Conditional Animal-to-Cartoon Lookup",
+                    "Browser Alert Feedback"
+                ],
+                problemEn: "Practicing conditional logic, user input handling, and instant feedback in a lightweight browser page.",
+                solutionEn: "Created assim-1.html with a focused input form, button action, and clear alert responses for valid and invalid entries.",
+                outcomeEn: "Fast, self-contained interactive browser exercise."
+            },
+            {
+                id: "gfet-research",
+                category: "hardware",
+                badgeEn: "Semiconductor Research",
+                badgeAr: "أبحاث أشباه الموصلات",
+                accent: "cyan",
+                icon: "cpu",
+                titleEn: "Graphene Field-Effect Transistor (GFET) Modeling",
+                titleAr: "نمذجة ومحاكاة ترانزستور الجرافين (GFET)",
+                summaryEn: "Analytical modeling and electrical characterization of Graphene Field-Effect Transistors (GFET), including I-V characteristics and Dirac point analysis.",
+                summaryAr: "النمذجة التحليلية وتوصيف الخصائص الكهربائية لترانزستورات تأثير المجال المعتمدة على الجرافين (GFET) وتحليل منحنيات I-V ونقطة ديراك.",
+                images: [
+                    { url: "images/gfet-iv-dirac.png", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=GFET+I-V+Characteristics+%26+Dirac+Point+Analysis", captionEn: "GFET I-V characteristics and Dirac point electrical analysis", captionAr: "تحليل منحنيات I-V ونقطة ديراك لترانزستور GFET" }
+                ],
+                tags: ["GFET", "Semiconductor Physics", "I-V Characteristics", "Dirac Point", "Nanoelectronics"],
+                architectureSteps: [
+                    "Graphene Channel & Dirac Point Theory",
+                    "Ambipolar Conduction & I-V Modeling",
+                    "Electrical Performance Evaluation"
+                ],
+                problemEn: "Studying carrier behavior and ambipolar characteristics in graphene devices compared to conventional transistors.",
+                solutionEn: "Analyzed GFET electrical characteristics and Dirac point behavior for high-frequency semiconductor applications.",
+                outcomeEn: "Clear technical documentation and visual characterization of GFET behavior."
+            },
+            {
+                id: "automatic-street-light",
+                category: "hardware",
+                badgeEn: "Embedded & Hardware",
+                badgeAr: "الهاردوير والأنظمة المدمجة",
+                accent: "cyan",
+                icon: "lamp",
+                titleEn: "Automatic Street Light (5-Pole Road Model)",
+                titleAr: "نظام إنارة الشوارع التلقائي (نموذج 5 أعمدة)",
+                summaryEn: "Automatic street-light model using an LDR module (LM393 comparator with adjustable sensitivity) driving a 5V relay to switch 10 white LEDs at night, powered by two 18650 Li-ion cells (7.4V).",
+                summaryAr: "نموذج إنارة شوارع تلقائي يعتمد على حساس LDR ومقارن LM393 بحساسية قابلة للضبط لتشغيل ريلاي 5V يتحكم في 10 ليدات بيضاء ليلاً ويفصلها نهاراً ببطاريتي 18650 Li-ion (7.4V).",
+                images: [
+                    { url: "images/street-light-night.jpg", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=Street+Light+Model%3A+Night+Mode+(Lights+On)", captionEn: "Night Mode: Ambient light drops, relay triggers all 10 LEDs across the 5-pole road model", captionAr: "وضع الليل: انخفاض الإضاءة يشغّل الريلاي ويضيء الأعمدة الخمسة" },
+                    { url: "images/street-light-day.jpg", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=Street+Light+Model%3A+Daylight+(Lights+Off)", captionEn: "Daylight Mode: Bright light hits LDR sensor and switches LEDs off automatically", captionAr: "وضع النهار: سقوط الضوء على حساس LDR يفصل الإنارة تلقائياً" },
+                    { url: "images/street-light-schematic.jpg", fallback: "https://placehold.co/800x450/0b1120/8b5cf6?text=LM393+%2B+5V+Relay+%2B+10x+LEDs+Schematic", captionEn: "Schematic: LM393 LDR module, 5V relay, parallel 10mm white LEDs, four 330Ω parallel (~82.5Ω), 7.4V pack", captionAr: "مخطط الدائرة: حساس LM393، ريلاي 5V، 10 ليدات ومقاومات توازي وبطارية 7.4V" }
+                ],
+                tags: ["LDR + LM393", "5V Relay", "18650 Li-ion (7.4V)", "Parallel LED Array", "Road Model"],
+                architectureSteps: [
+                    "LDR Light Sensing & LM393 Comparator",
+                    "Adjustable Sensitivity Threshold",
+                    "5V Relay Switching Stage",
+                    "10 White LEDs + Four 330Ω Parallel (~82.5Ω)",
+                    "Dual 18650 Li-ion Battery Pack (7.4V)"
+                ],
+                problemEn: "Manual street lighting wastes electrical energy during daytime and requires human intervention across lighting zones.",
+                solutionEn: "Built a physical 5-pole road model where an LM393 LDR comparator module triggers a 5V relay to switch ten 10mm white LEDs with four parallel 330Ω current-limiting resistors (~82.5Ω equivalent) powered by two 18650 cells (7.4V).",
+                outcomeEn: "Reliable automatic night-on and daylight-off switching verified on both schematic and physical road prototype."
+            },
+            {
+                id: "dc-power-supply-5v",
+                category: "hardware",
+                badgeEn: "Power Electronics",
+                badgeAr: "إلكترونيات القدرة والتغذية",
+                accent: "cyan",
+                icon: "battery-charging",
+                titleEn: "Regulated 5V DC Power Supply (220V AC to 5V DC)",
+                titleAr: "مصدر تغذية مستمر منظم 5V DC (من 220V AC)",
+                summaryEn: "Regulated 5V DC power supply built from 220V AC mains using a step-down transformer to 12V AC, four-diode bridge rectifier, smoothing capacitor, voltage regulator, and LED power indicator.",
+                summaryAr: "مصدر جهد مستمر منظم 5V DC من شبكة 220V AC عبر محول خافض إلى 12V AC، قنطرة موحدات رباعية، مكثف تنعيم، منظم جهد، ومؤشر LED للحالة.",
+                images: [
+                    { url: "images/power-supply-working.jpg", fallback: "https://placehold.co/800x450/0b1120/10b981?text=5V+DC+Power+Supply%3A+Working+Prototype+(LED+Lit)", captionEn: "Working prototype with output LED lit confirming stable 5V DC regulation", captionAr: "نموذج عامل بإضاءة مؤشر LED للتأكد من استقرار خرج 5V DC" },
+                    { url: "images/power-supply-breadboard.jpg", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=5V+DC+Power+Supply%3A+Breadboard+Prototype", captionEn: "Breadboard prototype showing step-down transformer, 4-diode bridge, capacitor & regulator", captionAr: "نموذج Breadboard يوضح المحول الخافض وقنطرة الموحدات والمكثف ومنظم الجهد" },
+                    { url: "images/power-supply-schematic.jpg", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=5V+DC+Power+Supply%3A+Circuit+Schematic+%26+Waveforms", captionEn: "Schematic & stage waveforms: 220V AC -> 12V AC -> Bridge -> Filter -> 5V DC + LED", captionAr: "مخطط الدائرة وموجات الإشارة: محول 12V AC، قنطرة، مكثف تنعيم، منظم 5V ومؤشر LED" }
+                ],
+                tags: ["220V AC to 5V DC", "12V Step-Down Transformer", "Bridge Rectifier", "Smoothing Capacitor", "Voltage Regulator"],
+                architectureSteps: [
+                    "220V AC Mains Input",
+                    "Step-Down Transformer to 12V AC",
+                    "Four-Diode Bridge Rectifier",
+                    "Smoothing Capacitor & Voltage Regulator",
+                    "Stable 5V DC Output + LED Indicator"
+                ],
+                problemEn: "Electronic circuits and microcontrollers require clean, regulated low-voltage DC power rather than raw 220V AC or unregulated ripple.",
+                solutionEn: "Built a regulated 5V DC supply stepping 220V AC down to 12V AC via transformer, rectifying with a four-diode bridge, smoothing ripple with a filter capacitor, regulating output to 5V DC, and adding an LED indicator.",
+                outcomeEn: "Verified stage waveforms, breadboard assembly, and steady 5V DC output under test."
+            },
+            {
+                id: "analog-solar-tracker",
+                category: "hardware",
+                badgeEn: "Embedded & Hardware",
+                badgeAr: "الهاردوير والأنظمة المدمجة",
+                accent: "cyan",
+                icon: "sun",
+                titleEn: "Analog Solar Tracking System (Microcontroller-Free)",
+                titleAr: "نظام تتبع شمسي تناظري (بدون متحكم دقيق)",
+                summaryEn: "Microcontroller-free solar tracker prototype using two LDRs and a TDA2822M amplifier to drive an N20 gear motor toward the strongest light source, powered by two Li-ion cells (7.4V).",
+                summaryAr: "نموذج عملي لنظام تتبع شمسي بدون متحكم دقيق يعتمد على حساسين LDR ومكبر TDA2822M لتحريك محرك N20 نحو أقوى مصدر ضوء ببطاريتي Li-ion بجهد 7.4V.",
+                images: [
+                    { url: "images/solar-tracker-prototype.jpg", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=Analog+Solar+Tracking+System%3A+Prototype", captionEn: "Working prototype: Solar panel, dual LDRs, TDA2822M stage, N20 gear motor & 7.4V Li-ion pack", captionAr: "النموذج العملي: لوح شمسي، حساسا LDR، مرحلة TDA2822M، محرك N20 وبطارية 7.4V" },
+                    { url: "images/solar-tracker-detail.jpg", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=Differential+LDR+%2B+TDA2822M+Drive+Stage", captionEn: "Light differential sensing driving N20 gear motor rotation toward peak illumination", captionAr: "استشعار فرق الإضاءة لتوجيه محرك N20 نحو أعلى شدة إضاءة" }
+                ],
+                tags: ["Analog Solar Tracker", "Dual LDRs", "TDA2822M Amplifier", "N20 Gear Motor", "7.4V Li-ion"],
+                architectureSteps: [
+                    "Dual LDR Light Intensity Sensing",
+                    "Differential Signal Comparison",
+                    "TDA2822M Amplifier Drive Stage",
+                    "N20 Gear Motor Mechanical Rotation",
+                    "Dual Li-ion Cells Power Supply (7.4V)"
+                ],
+                problemEn: "Fixed solar panels lose efficiency when light angle shifts across the day, while complex MCU setups add software overhead.",
+                solutionEn: "Implemented a microcontroller-free analog solar tracker pairing two LDRs and a TDA2822M amplifier stage to drive an N20 gear motor toward the strongest light source using two 7.4V Li-ion cells.",
+                outcomeEn: "Responsive light-seeking mechanical tracking without needing a microcontroller."
+            },
+            {
+                id: "digital-clock-system",
+                category: "hardware",
+                badgeEn: "Digital Logic & Hardware",
+                badgeAr: "المنطق الرقمي والهاردوير",
+                accent: "cyan",
+                icon: "clock",
+                titleEn: "Digital Clock System",
+                titleAr: "ساعة رقمية (Digital Clock)",
+                summaryEn: "Built a digital clock that displays time using digital circuits and display modules.",
+                summaryAr: "تصميم وبناء ساعة رقمية لعرض الوقت باستخدام الدوائر المنطقية الرقمية ووحدات العرض.",
+                images: [
+                    { url: "https://placehold.co/800x450/0b1120/00f0ff?text=Digital+Clock%3A+Digital+Logic+%26+Display+Modules", captionEn: "Digital Clock: Time counting logic & display module readout", captionAr: "الساعة الرقمية: دوائر عد الوقت ووحدات عرض التوقيت" }
+                ],
+                tags: ["Digital Clock", "Digital Circuits", "Display Modules", "Sequential Logic"],
+                architectureSteps: [
+                    "Clock Pulse & Time-Base Generation",
+                    "Seconds / Minutes / Hours Counters",
+                    "Decoder & Display Driver Stage",
+                    "Digital Display Module Readout"
+                ],
+                problemEn: "Visualizing continuous time progression reliably requires accurate digital counting stages and clear display interfacing.",
+                solutionEn: "Built a digital clock that displays time using digital circuits and display modules with structured timing and readout stages.",
+                outcomeEn: "Clean real-time digital time display verified through hardware testing."
+            },
+            {
+                id: "matlab-calculator-pro",
+                category: "software",
+                badgeEn: "Software & MATLAB",
+                badgeAr: "البرمجيات و MATLAB",
+                accent: "gold",
+                icon: "calculator",
+                titleEn: "MATLAB Calculator (CalculatorPro.m)",
+                titleAr: "آلة حاسبة متطورة بـ MATLAB (CalculatorPro.m)",
+                summaryEn: "Developed a dark-theme calculator application in MATLAB (CalculatorPro.m) supporting both mouse and keyboard input, expression preview, and arithmetic operations.",
+                summaryAr: "تطوير تطبيق آلة حاسبة بواجهة داكنة باستخدام MATLAB ضمن ملف واحد (CalculatorPro.m) يدعم الإدخال بالماوس ولوحة المفاتيح وعرض العمليات والحسابات الرياضية.",
+                images: [
+                    { url: "images/matlab-calc-main.jpg", fallback: "https://placehold.co/800x450/0b1120/f59e0b?text=CalculatorPro.m%3A+MATLAB+Editor+%26+Dark+UI", captionEn: "CalculatorPro.m running in MATLAB with dark-theme UI & Command Window", captionAr: "تشغيل CalculatorPro.m في MATLAB مع الواجهة الداكنة ونافذة الأوامر" },
+                    { url: "images/matlab-calc-sub.jpg", fallback: "https://placehold.co/800x450/0b1120/00f0ff?text=CalculatorPro+Operation%3A+5+-+2+%3D+3", captionEn: "Live calculation preview: 5 - 2 = 3 with full keypad & operators", captionAr: "معاينة عملية حسابية: 5 - 2 = 3 مع لوحة الأزرار والعمليات" },
+                    { url: "images/matlab-calc-mul.jpg", fallback: "https://placehold.co/800x450/0b1120/8b5cf6?text=CalculatorPro+Signed+Math%3A+7+x+-8+%3D+-56", captionEn: "Negative and multiplication handling: 7 x -8 = -56", captionAr: "دعم الإشارات والضرب: 7 × -8 = -56" }
+                ],
+                tags: ["MATLAB", "CalculatorPro.m", "UI Fig / App", "Keyboard + Mouse", "Arithmetic Engine"],
+                architectureSteps: [
+                    "Single-File MATLAB Function (CalculatorPro)",
+                    "Mouse Pad & Keyboard KeyPress Listener",
+                    "Expression & Result State Management",
+                    "Dark-Theme UI Rendering & Error Handling"
+                ],
+                problemEn: "Quick numerical calculations during engineering and coding sessions benefit from a fast, responsive desktop calculator with keyboard shortcuts.",
+                solutionEn: "Developed CalculatorPro.m in MATLAB as a clean dark-theme calculator supporting mouse clicks and keyboard input with live expression display.",
+                outcomeEn: "Tested across standard and signed arithmetic operations in a single self-contained script."
+            }
+        ];
+
+        const cardSlideState = {};
+        let activeModalProjectId = null;
+        let activeModalSlideIndex = 0;
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            if (!grid) return;
+
+            const filtered = filter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(proj => {
+                if (cardSlideState[proj.id] === undefined) cardSlideState[proj.id] = 0;
+                const slideIdx = cardSlideState[proj.id] % proj.images.length;
+                const currentImg = proj.images[slideIdx];
+
+                const title = currentLang === 'en' ? proj.titleEn : proj.titleAr;
+                const summary = currentLang === 'en' ? proj.summaryEn : proj.summaryAr;
+                const badge = currentLang === 'en' ? proj.badgeEn : proj.badgeAr;
+                const viewLabel = currentLang === 'en' ? 'Inspect Architecture' : 'تفاصيل النظام';
+
+                const accentClasses = proj.accent === 'violet'
+                    ? 'glass-card-violet text-cyberViolet border-cyberViolet/30 bg-cyberViolet/10'
+                    : proj.accent === 'gold'
+                    ? 'text-cyberGold border-cyberGold/30 bg-cyberGold/10'
+                    : 'text-cyberCyan border-cyberCyan/30 bg-cyberCyan/10';
+
+                return `
+                    <article class="glass-card ${proj.accent === 'violet' ? 'glass-card-violet' : ''} rounded-3xl flex flex-col justify-between group overflow-hidden">
+                        <div>
+                            <div class="relative aspect-video bg-obsidian/90 overflow-hidden border-b border-white/10">
+                                <img id="card-img-${proj.id}" src="${currentImg.url}" onerror="if('${currentImg.fallback}') this.src='${currentImg.fallback}'" alt="${title}" onclick="openProjectModal('${proj.id}')" class="w-full h-full object-contain bg-slate-950/80 cursor-pointer transition-transform duration-500 group-hover:scale-105">
+                                
+                                <span id="card-counter-${proj.id}" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[10px] text-slate-300">
+                                    ${slideIdx + 1} / ${proj.images.length}
+                                </span>
+
+                                ${proj.images.length > 1 ? `
+                                    <button type="button" onclick="event.stopPropagation(); stepCardSlide('${proj.id}', -1)" aria-label="Previous image" class="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-obsidian/80 hover:bg-cyberCyan hover:text-obsidian text-white border border-white/15 opacity-0 group-hover:opacity-100 transition-all">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); stepCardSlide('${proj.id}', 1)" aria-label="Next image" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-obsidian/80 hover:bg-cyberCyan hover:text-obsidian text-white border border-white/15 opacity-0 group-hover:opacity-100 transition-all">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+
+                            <div class="p-6 space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg border text-[11px] font-mono ${accentClasses}">
+                                        ${badge}
+                                    </span>
+                                    <i data-lucide="${proj.icon}" class="w-4 h-4 text-slate-400"></i>
+                                </div>
+
+                                <h3 onclick="openProjectModal('${proj.id}')" class="font-display text-lg font-bold text-white group-hover:text-cyberCyan transition-colors cursor-pointer leading-snug">
+                                    ${title}
+                                </h3>
+
+                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-3">
+                                    ${summary}
+                                </p>
+
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${proj.tags.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-slate-300">${t}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2">
+                            <button onclick="openProjectModal('${proj.id}')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-cyberCyan/15 border border-white/10 hover:border-cyberCyan/40 text-xs font-mono text-white flex items-center justify-between transition-all">
+                                <span>${viewLabel}</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-cyberCyan"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+            attachCardSpotlight();
+        }
+
+        function stepCardSlide(projectId, delta) {
+            const proj = projectsData.find(p => p.id === projectId);
+            if (!proj || proj.images.length <= 1) return;
+            const total = proj.images.length;
+            cardSlideState[projectId] = ((cardSlideState[projectId] || 0) + delta + total) % total;
+            const idx = cardSlideState[projectId];
+            const imgEl = document.getElementById(`card-img-${projectId}`);
+            const counterEl = document.getElementById(`card-counter-${projectId}`);
+            if (imgEl) imgEl.src = proj.images[idx].url;
+            if (counterEl) counterEl.textContent = `${idx + 1} / ${total}`;
+        }
+
+        let currentFilter = 'all';
+        function filterProjects(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-cyberCyan', 'text-obsidian');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('bg-cyberCyan', 'text-obsidian');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+            renderProjects(category);
+        }
+
+        function openProjectModal(projectId, startSlide = 0) {
+            const proj = projectsData.find(p => p.id === projectId);
+            if (!proj) return;
+
+            activeModalProjectId = projectId;
+            activeModalSlideIndex = startSlide % proj.images.length;
+
+            const title = currentLang === 'en' ? proj.titleEn : proj.titleAr;
+            const badge = currentLang === 'en' ? proj.badgeEn : proj.badgeAr;
+            const currentImg = proj.images[activeModalSlideIndex];
+            const caption = currentLang === 'en' ? currentImg.captionEn : currentImg.captionAr;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-cyberCyan/15 border border-cyberCyan/30 text-cyberCyan font-mono text-xs">${badge}</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-3">${title}</h3>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-slate-400" id="modalSlideCounter">Image ${activeModalSlideIndex + 1} of ${proj.images.length}</span>
+                            <label for="projectImageUpload" class="cursor-pointer px-3 py-1.5 rounded-xl bg-cyberCyan/15 hover:bg-cyberCyan/25 border border-cyberCyan/40 text-cyberCyan font-mono text-xs flex items-center gap-1.5 transition-all">
+                                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                                <span>${currentLang === 'en' ? '+ Add Your Project Photos' : '+ أضف صورك هنا'}</span>
+                            </label>
+                            <input type="file" id="projectImageUpload" accept="image/*" multiple class="hidden" onchange="handleProjectPhotoUpload(event)">
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 aspect-video">
+                            <img id="modalMainImg" src="${currentImg.url}" onerror="if('${currentImg.fallback}') this.src='${currentImg.fallback}'" alt="${title}" class="w-full h-full object-contain bg-black/60">
+                            ${proj.images.length > 1 ? `
+                                <button onclick="stepModalSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-obsidian/80 hover:bg-cyberCyan hover:text-obsidian text-white border border-white/15 transition-all">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="stepModalSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-obsidian/80 hover:bg-cyberCyan hover:text-obsidian text-white border border-white/15 transition-all">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <p id="modalImgCaption" class="text-xs font-mono text-slate-300 bg-white/[0.03] px-4 py-2.5 rounded-xl border border-white/10">
+                            ${caption}
+                        </p>
+
+                        <div class="flex gap-2 overflow-x-auto pb-1">
+                            ${proj.images.map((img, i) => `
+                                <button onclick="setModalSlide(${i})" class="w-20 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${i === activeModalSlideIndex ? 'border-cyberCyan scale-105' : 'border-white/10 opacity-60 hover:opacity-100'}">
+                                    <img src="${img.url}" onerror="if('${img.fallback}') this.src='${img.fallback}'" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover">
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+                        <div class="font-mono text-xs text-cyberViolet uppercase font-bold mb-3">System Pipeline & Signal Flow</div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${proj.architectureSteps.map((step, idx) => `
+                                <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/10 text-xs font-mono text-slate-200">${step}</span>
+                                ${idx < proj.architectureSteps.length - 1 ? '<i data-lucide="arrow-right" class="w-3.5 h-3.5 text-cyberCyan"></i>' : ''}
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-rose-500/[0.06] border border-rose-500/20">
+                            <div class="font-mono font-bold text-rose-300 mb-1">CHALLENGE</div>
+                            <p class="text-slate-300 leading-relaxed">${proj.problemEn}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-cyberCyan/[0.06] border border-cyberCyan/20">
+                            <div class="font-mono font-bold text-cyberCyan mb-1">ENGINEERING SOLUTION</div>
+                            <p class="text-slate-300 leading-relaxed">${proj.solutionEn}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/20">
+                            <div class="font-mono font-bold text-emerald-300 mb-1">VERIFIED OUTCOME</div>
+                            <p class="text-slate-300 leading-relaxed">${proj.outcomeEn}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function setModalSlide(index) {
+            if (!activeModalProjectId) return;
+            openProjectModal(activeModalProjectId, index);
+        }
+
+        function stepModalSlide(delta) {
+            const proj = projectsData.find(p => p.id === activeModalProjectId);
+            if (!proj) return;
+            const next = (activeModalSlideIndex + delta + proj.images.length) % proj.images.length;
+            openProjectModal(activeModalProjectId, next);
+        }
+
+        function handleProjectPhotoUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length || !activeModalProjectId) return;
+            const proj = projectsData.find(p => p.id === activeModalProjectId);
+            if (!proj) return;
+
+            let loaded = 0;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    proj.images.unshift({
+                        url: e.target.result,
+                        captionEn: `Uploaded: ${file.name}`,
+                        captionAr: `صورة مرفوعة: ${file.name}`
+                    });
+                    loaded++;
+                    if (loaded === files.length) {
+                        cardSlideState[proj.id] = 0;
+                        renderProjects(currentFilter);
+                        openProjectModal(proj.id, 0);
+                        showToast(currentLang === 'en' ? 'Project photos added to gallery!' : 'تمت إضافة الصور إلى معرض المشروع!');
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function previewProfilePhoto(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.getElementById('profilePortraitImg');
+                if (img) img.src = e.target.result;
+                showToast(currentLang === 'en' ? 'Profile photo updated!' : 'تم تحديث الصورة الشخصية!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const htmlEl = document.documentElement;
+            htmlEl.lang = currentLang;
+            htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+            const langLabel = document.getElementById('langLabel');
+            if (langLabel) langLabel.textContent = currentLang === 'en' ? 'عربي' : 'EN';
+
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            charIndex = 0;
+            isDeleting = false;
+            renderProjects(currentFilter);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        function openCVModal() {
+            const modal = document.getElementById('cvModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCVModal() {
+            const modal = document.getElementById('cvModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyEmail() {
+            const email = document.getElementById('emailText').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(currentLang === 'en' ? 'Email copied to clipboard!' : 'تم نسخ البريد الإلكتروني!');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            feedback.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => feedback.classList.add('hidden'), 5000);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function toggleTerminal() {
+            const term = document.getElementById('terminalModal');
+            const isHidden = term.classList.contains('hidden');
+            if (isHidden) {
+                term.classList.remove('hidden');
+                term.classList.add('flex');
+                setTimeout(() => document.getElementById('cliInput').focus(), 50);
+            } else {
+                term.classList.add('hidden');
+                term.classList.remove('flex');
+            }
+        }
+
+        function handleCliSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('cliInput');
+            const cmd = input.value.trim().toLowerCase();
+            if (!cmd) return;
+            input.value = '';
+            runCliCommand(cmd);
+        }
+
+        function runCliCommand(cmd) {
+            const out = document.getElementById('terminalOutput');
+            out.innerHTML += `<div class="text-white"><span class="text-cyberCyan">$</span> ${cmd}</div>`;
+
+            const responses = {
+                help: `<div class="text-slate-300">Available commands: <span class="text-cyberCyan">about</span>, <span class="text-cyberViolet">stack</span>, <span class="text-cyberCyan">projects</span>, <span class="text-cyberGold">book</span>, <span class="text-emerald-400">contact</span>, <span class="text-slate-400">clear</span></div>`,
+                about: `<div class="text-slate-300">Abdulrahman Nabil Essam — Electronics & Communications Engineering student (5th Settlement, New Cairo) & AI Workflow Automation Architect.</div>`,
+                stack: `<div class="text-slate-300"><span class="text-cyberViolet">[AI]</span> n8n, Google Gemini, Webhooks, Google Sheets, Gmail<br><span class="text-cyberCyan">[HW]</span> NI Multisim, LM393, Relays, Power Electronics, GFET, Solar Trackers<br><span class="text-cyberGold">[SW]</span> Python, C/C++, C#, MATLAB, HTML/CSS/JS</div>`,
+                projects: `<div class="text-slate-300">1. Automated Daily Weather Briefing (n8n Task 2)<br>2. Bilingual Q&A Web Form & Google Sheets Logger (n8n Task 1)<br>3. Rafouf Arabic Digital Library Platform<br>4. Cartoon Animal Matcher App (assim-1.html)<br>5. GFET Modeling & Automatic Street Light<br>6. Regulated 5V DC Power Supply & Analog Solar Tracker<br>7. Digital Clock & MATLAB Calculator (CalculatorPro.m)</div>`,
+                book: `<div class="text-cyberGold">Author of «إعادة السيطرة على حياتك في عصر الهاتف الذكي» (Reclaiming Control of Your Life in the Smartphone Era).</div>`,
+                contact: `<div class="text-emerald-400">Email: abdulrahmannabilessammohamed@gmail.com | LinkedIn: linkedin.com/in/abdulrahman-nabil-23a785316</div>`
+            };
+
+            if (cmd === 'clear') {
+                out.innerHTML = '';
+                return;
+            }
+
+            out.innerHTML += responses[cmd] || `<div class="text-rose-400">Command not found: ${cmd}. Type 'help' for commands.</div>`;
+            out.scrollTop = out.scrollHeight;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                toggleTerminal();
+            } else if (e.key === 'Escape') {
+                closeProjectModal();
+                closeCVModal();
+                const term = document.getElementById('terminalModal');
+                if (!term.classList.contains('hidden')) toggleTerminal();
+            }
+        });
+
+        function attachCardSpotlight() {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.onmousemove = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--card-mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--card-mouse-y', `${e.clientY - rect.top}px`);
+                };
+            });
+        }
+
+        function initCircuitCanvas() {
+            const canvas = document.getElementById('circuitCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const mouse = { x: -1000, y: -1000 };
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            const nodeCount = Math.min(55, Math.floor((width * height) / 22000));
+            const nodes = Array.from({ length: nodeCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                color: Math.random() > 0.45 ? '#00f0ff' : '#8b5cf6'
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const a = nodes[i];
+                    a.x += a.vx;
+                    a.y += a.vy;
+                    if (a.x < 0 || a.x > width) a.vx *= -1;
+                    if (a.y < 0 || a.y > height) a.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(a.x, a.y, 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = a.color;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const b = nodes[j];
+                        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (dist < 140) {
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 140) * 0.16})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+
+                    const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+                    if (mDist < 180) {
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - mDist / 180) * 0.35})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects('all');
+            attachCardSpotlight();
+            initCircuitCanvas();
+        });
+    </script>
+</body>
+</html>
